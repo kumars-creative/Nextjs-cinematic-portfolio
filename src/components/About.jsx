@@ -68,14 +68,14 @@ export default function About({ standalone = false }) {
       <div className="relative z-10 w-full min-h-screen flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20 py-32">
 
         {/* Left Bio */}
-        <div className={`w-full lg:w-[55%] max-w-2xl flex flex-col ${standalone ? "ml-auto lg:pr-10 text-right items-end" : "mr-auto text-left items-start"}`}>
-          <p className="about-label text-[10px] text-[#F26B38] tracking-[0.5em] uppercase mb-6 font-medium">
+        <div className={`w-full lg:w-[26%] max-w-2xl flex flex-col ${standalone ? "ml-auto lg:pr-10 text-right items-end" : "mr-auto text-left items-start"}`}>
+          <p className="about-label mb-5 font-sans text-sm font-medium uppercase tracking-[0.38em] text-[#F26B38]">
             {SECTION.label}
           </p>
 
           <h2
             className="about-h mb-8 font-black tracking-[-0.045em] leading-[0.92]"
-            style={{ fontSize: "clamp(2.5rem, 7vw, 6.5rem)", fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            style={{ fontSize: "clamp(2.5rem, 4.8vw, 6.5rem)", fontFamily: "var(--font-space-grotesk), sans-serif" }}
           >
             <span className="block text-white">{HEADING.line1}</span>
             <span className="block text-white">{HEADING.line2}</span>
@@ -90,57 +90,58 @@ export default function About({ standalone = false }) {
               animateBy="words"
               direction="bottom"
               stepDuration={0.22}
-              className={`about-p max-w-xl text-base font-normal leading-[1.75] text-white/75 md:text-lg ${i < BIO.length - 1 ? "mb-6" : "mb-4"} ${standalone ? "text-right" : ""}`}
+              className={`about-p max-w-xl font-sans text-base font-normal leading-[1.8] text-white/80 md:text-lg ${i < BIO.length - 1 ? "mb-6" : "mb-4"} ${standalone ? "text-right" : ""}`}
             />
           ))}
 
         </div>
 
-        {/* Right Skills & Experience */}
-        <div className={`w-full lg:w-[40%] max-w-md mt-10 lg:mt-0 flex flex-col ${standalone ? "mr-auto lg:items-start lg:text-left" : "ml-auto items-end text-right"}`}>
-          <div className="about-p w-12 h-px bg-white/15 mb-8 lg:mb-10" />
+        {/* Right Information Panel */}
+        <div className={`mt-10 flex w-full max-w-md flex-col lg:mt-80 lg:w-[20%] xl:mt-0 ${standalone ? "mr-auto lg:items-start lg:text-left" : "ml-auto items-start text-left"}`}>
+          <div className="about-p mb-7 h-px w-full bg-white/15 lg:mb-8" />
 
-          <div className="flex w-full flex-col gap-8 lg:gap-12">
+          <div className="flex w-full flex-col gap-8 lg:gap-10">
             <div className="w-full">
-              <p className={`about-p mb-5 text-[11px] uppercase tracking-[0.28em] text-white/75 lg:mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Creative Disciplines</span>
-              </p>
-              <div className={`flex flex-wrap gap-x-2 gap-y-3 lg:gap-2 ${standalone ? "justify-start" : "justify-end"}`}>
-                {TECH.map((s) => (
-                  <span key={s.name} className="group about-skill flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition-colors duration-300 hover:border-[#F26B38] hover:bg-[#F26B38] hover:text-black cursor-default">
-                    <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
-                    {s.name}
-                  </span>
+              <h3 className="about-p mb-3 flex items-center gap-3 font-sans text-sm font-medium uppercase tracking-[0.18em] text-white/70">
+                <span aria-hidden="true" className="h-px w-5 shrink-0 bg-[#F26B38]" />
+                Creative Disciplines
+              </h3>
+              <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-1 2xl:grid-cols-2">
+                {TECH.map(({ name }) => (
+                  <li key={name} className="about-skill border-t border-white/15 py-3 font-sans text-sm font-medium text-white/90 md:text-base">
+                    {name}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <div className="w-full">
-              <p className={`about-p mb-5 text-[11px] uppercase tracking-[0.28em] text-white/75 lg:mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Selected Capabilities</span>
-              </p>
-              <div className={`flex flex-wrap gap-x-2 gap-y-3 lg:gap-2 ${standalone ? "justify-start" : "justify-end"}`}>
-                {CREATIVE.map((s) => (
-                  <span key={s.name} className="group about-skill flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition-colors duration-300 hover:border-[#F26B38] hover:bg-[#F26B38] hover:text-black cursor-default">
-                    <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
-                    {s.name}
-                  </span>
+              <h3 className="about-p mb-3 flex items-center gap-3 font-sans text-sm font-medium uppercase tracking-[0.18em] text-white/70">
+                <span aria-hidden="true" className="h-px w-5 shrink-0 bg-[#F26B38]" />
+                Technical Expertise
+              </h3>
+              <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-1 2xl:grid-cols-2">
+                {CREATIVE.map(({ name }) => (
+                  <li key={name} className="about-skill border-t border-white/15 py-3 font-sans text-sm font-medium text-white/90 md:text-base">
+                    {name}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <div className="w-full">
-              <p className={`about-p mb-5 text-[11px] uppercase tracking-[0.28em] text-white/75 lg:mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Experience</span>
-              </p>
-              <div className={`flex flex-col gap-4 mt-2 ${standalone ? "items-start" : "items-end"}`}>
+              <h3 className="about-p mb-3 flex items-center gap-3 font-sans text-sm font-medium uppercase tracking-[0.18em] text-white/70">
+                <span aria-hidden="true" className="h-px w-5 shrink-0 bg-[#F26B38]" />
+                Experience
+              </h3>
+              <ul>
                 {EXPERIENCE.map((exp, i) => (
-                  <div key={i} className="about-skill">
-                    <p className="text-base font-medium text-white/95 md:text-lg" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>{exp.role}</p>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#F26B38]">{exp.period}</p>
-                  </div>
+                  <li key={i} className="about-skill border-t border-white/15 pt-4">
+                    <p className="font-sans text-base font-medium leading-relaxed text-white/95 md:text-lg" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>{exp.role}</p>
+                    <p className="mt-2 font-sans text-sm uppercase tracking-[0.16em] text-[#F26B38]">{exp.period}</p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>
