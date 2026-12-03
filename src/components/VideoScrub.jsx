@@ -26,6 +26,7 @@ export default function VideoScrub() {
 
     let duration   = 0;
     let raf        = null;
+    let reverseLoadRequested = false;
     let prevY      = window.scrollY;
     let prevT      = performance.now();
     let vel        = 0;
@@ -99,7 +100,7 @@ export default function VideoScrub() {
       fwdSyncAt = now;
     };
     const bgSyncRev = (t, now) => {
-      if (now - revSyncAt < 300 || Math.abs(rev.currentTime - t) < 0.3) return;
+      if (rev.readyState < 1 || now - revSyncAt < 300 || Math.abs(rev.currentTime - t) < 0.3) return;
       rev.fastSeek ? rev.fastSeek(t) : (rev.currentTime = t);
       revSyncAt = now;
     };
@@ -144,6 +145,18 @@ export default function VideoScrub() {
       frozenSnap = null;
 
       // ── SLOW SCRUB
+      if (vel < 0 && rev.readyState < 1) {
+        if (!reverseLoadRequested) {
+          reverseLoadRequested = true;
+          rev.load();
+        }
+        if (!fwd.paused) fwd.pause();
+        if (!rev.paused) rev.pause();
+        if (tgt < fwd.currentTime - 0.033) seekFwd(tgt);
+        show(fwd);
+        return;
+      }
+
       if (absVel < PLAY_VEL) {
         if (!fwd.paused) fwd.pause();
         if (!rev.paused) rev.pause();
@@ -188,13 +201,7 @@ export default function VideoScrub() {
     const setup = () => {
       duration = fwd.duration;
       fwd.currentTime = 0;
-      rev.currentTime = duration;
       raf = requestAnimationFrame(frame);
-
-      // Delay preloading the reverse video to prioritize initial page load performance
-      setTimeout(() => {
-        rev.play().then(() => { rev.pause(); rev.currentTime = duration; }).catch(() => {});
-      }, 3000);
     };
 
     if (fwd.readyState >= 1) setup();
@@ -211,10 +218,10 @@ export default function VideoScrub() {
   }, [isMobile, mounted]);
 
   const SECTION_IMAGES = [
-    { id: null,              src: '/photo/hero.webp'    }, // default / hero
-    { id: 'about-section',  src: '/photo/about.webp'   },
-    { id: 'work-section',   src: '/photo/project.webp' },
-    { id: 'contact-section', src: '/photo/contact.webp' },
+    { id: null, src: '/portfolio-placeholders/ai-filmmaking.webp' },
+    { id: 'about-section', src: '/portfolio-placeholders/blender-3d.png' },
+    { id: 'work-section', src: '/portfolio-placeholders/motion-graphics.png' },
+    { id: 'contact-section', src: '/portfolio-placeholders/social-media.png' },
   ];
 
   // Mobile scroll-driven state — updated directly via RAF, no React re-renders
@@ -313,7 +320,7 @@ export default function VideoScrub() {
         <div 
           className="absolute inset-0 w-full h-full opacity-60"
           style={{
-            backgroundImage: "url('/photo/hero.webp')",
+            backgroundImage: "url('/portfolio-placeholders/ai-filmmaking.webp')",
             backgroundSize: "cover",
             backgroundPosition: "center top",
           }}
@@ -361,7 +368,7 @@ export default function VideoScrub() {
   // Desktop: Full scroll-scrubbing video experience
   return (
     <div className="fixed inset-0 z-0 bg-[#0a0a0a]">
-      <video ref={fwdRef} src="/videos/optimized.mp4" poster="/photo/hero.webp"
+      <video ref={fwdRef} src="/videos/optimized.mp4" poster="/portfolio-placeholders/ai-filmmaking.webp"
         className={cls} style={{ ...sty, opacity: 1 }}
         muted playsInline preload="metadata"
         aria-hidden="true" suppressHydrationWarning />

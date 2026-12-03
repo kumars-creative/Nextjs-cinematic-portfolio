@@ -9,13 +9,12 @@ gsap.registerPlugin(ScrollTrigger);
 import dynamic from "next/dynamic";
 import Cursor from "../components/Cursor";
 import Navbar from "../components/Navbar";
-const VideoScrub = dynamic(() => import("../components/VideoScrub"), { ssr: false });
 import Hero from "../components/Hero";
-import About from "../components/About";
-import Work from "../components/Work";
-import Contact from "../components/Contact";
-import Footer from "../components/Footer";
-import SeoContent from "../components/SeoContent";
+
+const About = dynamic(() => import("../components/About"));
+const Work = dynamic(() => import("../components/Work"));
+const Contact = dynamic(() => import("../components/Contact"));
+const Footer = dynamic(() => import("../components/Footer"));
 
 export default function Home() {
   const blurWrapRef = useRef(null);
@@ -52,17 +51,11 @@ export default function Home() {
 
   return (
     <main>
-      {/* SEO-crawlable structured content (visually hidden) - Forced HMR refresh */}
-      <SeoContent />
-
       {/* grain */}
       <div className="grain-overlay" />
 
       {/* difference cursor */}
       <Cursor />
-
-      {/* sticky scrubbed video — lives behind everything */}
-      <VideoScrub />
 
       {/* scroll progress indicator */}
 

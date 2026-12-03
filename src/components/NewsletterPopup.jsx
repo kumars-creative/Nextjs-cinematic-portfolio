@@ -67,7 +67,9 @@ export default function NewsletterPopup() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
       <div className="relative w-full max-w-md bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 shadow-2xl animate-fade-in-up">
-        <button 
+        <button
+          type="button"
+          aria-label="Close newsletter popup"
           onClick={closePopup}
           className="absolute top-6 right-6 text-white/40 hover:text-white transition-colors"
         >
@@ -75,7 +77,7 @@ export default function NewsletterPopup() {
         </button>
 
         <div className="mb-6">
-          <div className="w-12 h-12 bg-[#ff6b1a]/10 text-[#ff6b1a] rounded-xl flex items-center justify-center mb-4">
+          <div className="w-12 h-12 bg-[#F26B38]/10 text-[#F26B38] rounded-xl flex items-center justify-center mb-4">
             <FiMail size={24} />
           </div>
           <h2 className="text-2xl font-bold text-white mb-2">Join the Newsletter</h2>
@@ -98,7 +100,7 @@ export default function NewsletterPopup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#ff6b1a] transition-colors"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[#F26B38] transition-colors"
               />
             </div>
             
@@ -109,7 +111,7 @@ export default function NewsletterPopup() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full py-3 bg-[#ff6b1a] text-black font-bold rounded-xl hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-[#F26B38] text-black font-bold rounded-xl hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {status === "loading" ? "Subscribing..." : "Subscribe Now"}
             </button>

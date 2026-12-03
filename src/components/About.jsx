@@ -2,9 +2,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import BlurText from "./BlurText";
-import { SECTION, HEADING, BIO, RESUME_URL, TECH, CREATIVE, EXPERIENCE } from "@/app/about/content";
+import { SECTION, HEADING, BIO, TECH, CREATIVE, EXPERIENCE } from "@/app/about/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,13 +59,7 @@ export default function About({ standalone = false }) {
     >
       {standalone && (
         <div className="about-img absolute inset-0 z-0">
-          <Image
-            src="/photo/about me.webp"
-            alt="Sarang"
-            fill
-            className="object-cover object-center"
-            priority
-          />
+          <div className="absolute inset-0 bg-[url('/portfolio-placeholders/ai-filmmaking.png')] bg-cover bg-center opacity-40" role="img" aria-label="Temporary cinematic visual study" />
           <div className="absolute inset-0 bg-gradient-to-l from-[#080808] via-[#080808]/80 to-[#080808]/10" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/60" />
         </div>
@@ -75,14 +68,14 @@ export default function About({ standalone = false }) {
       <div className="relative z-10 w-full min-h-screen flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20 py-32">
 
         {/* Left Bio */}
-        <div className={`w-full lg:w-[55%] max-w-2xl flex flex-col ${standalone ? "ml-auto lg:pr-10 text-right items-end" : "mr-auto text-left items-start"}`}>
-          <p className="about-label text-[10px] text-[#ff6b1a] tracking-[0.5em] uppercase mb-6 font-medium">
+        <div className={`w-full lg:w-[26%] max-w-2xl flex flex-col ${standalone ? "ml-auto lg:pr-10 text-right items-end" : "mr-auto text-left items-start"}`}>
+          <p className="about-label mb-5 font-sans text-sm font-medium uppercase tracking-[0.38em] text-[#F26B38]">
             {SECTION.label}
           </p>
 
           <h2
-            className="about-h font-black tracking-tighter leading-[0.88] mb-8"
-            style={{ fontSize: "clamp(2.5rem, 7vw, 6.5rem)" }}
+            className="about-h mb-8 font-black tracking-[-0.045em] leading-[0.92]"
+            style={{ fontSize: "clamp(2.5rem, 4.8vw, 6.5rem)", fontFamily: "var(--font-space-grotesk), sans-serif" }}
           >
             <span className="block text-white">{HEADING.line1}</span>
             <span className="block text-white">{HEADING.line2}</span>
@@ -97,70 +90,58 @@ export default function About({ standalone = false }) {
               animateBy="words"
               direction="bottom"
               stepDuration={0.22}
-              className={`about-p text-sm md:text-base text-white/50 max-w-lg ${i < BIO.length - 1 ? "mb-6" : "mb-4"} font-light leading-relaxed ${standalone ? "text-right" : ""}`}
+              className={`about-p max-w-xl font-sans text-base font-normal leading-[1.8] text-white/80 md:text-lg ${i < BIO.length - 1 ? "mb-6" : "mb-4"} ${standalone ? "text-right" : ""}`}
             />
           ))}
 
-          <div className={`about-p mt-6 ${standalone ? "flex justify-end" : "flex justify-start"}`}>
-            <a
-              href={RESUME_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-[#ff6b1a]/30 text-[#ff6b1a] text-xs font-bold uppercase tracking-widest rounded-full hover:bg-[#ff6b1a] hover:text-black transition-colors duration-300"
-            >
-              View Resume
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
-          </div>
         </div>
 
-        {/* Right Skills & Experience */}
-        <div className={`w-full lg:w-[40%] max-w-md mt-10 lg:mt-0 flex flex-col ${standalone ? "mr-auto lg:items-start lg:text-left" : "ml-auto items-end text-right"}`}>
-          <div className="about-p w-12 h-px bg-white/15 mb-8 lg:mb-10" />
+        {/* Right Information Panel */}
+        <div className={`mt-10 flex w-full max-w-md flex-col lg:mt-80 lg:w-[20%] xl:mt-0 ${standalone ? "mr-auto lg:items-start lg:text-left" : "ml-auto items-start text-left"}`}>
+          <div className="about-p mb-7 h-px w-full bg-white/15 lg:mb-8" />
 
-          <div className="flex flex-col gap-10 w-full">
+          <div className="flex w-full flex-col gap-8 lg:gap-10">
             <div className="w-full">
-              <p className={`about-p text-[10px] tracking-[0.4em] uppercase mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="border-b border-white/30 pb-2 inline-block text-white/50">Tech I Work With</span>
-              </p>
-              <div className={`flex gap-2 flex-wrap ${standalone ? "justify-start" : "justify-end"}`}>
-                {TECH.map((s) => (
-                  <span key={s.name} className="group about-skill px-4 py-2 flex items-center gap-2 border border-white/12 rounded-full text-[10px] text-white/35 tracking-widest uppercase transition-colors duration-300 hover:bg-white hover:text-[#ff6b1a] hover:border-white cursor-default">
-                    <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
-                    {s.name}
-                  </span>
+              <h3 className="about-p mb-3 flex items-center gap-3 font-sans text-sm font-medium uppercase tracking-[0.18em] text-white/70">
+                <span aria-hidden="true" className="h-px w-5 shrink-0 bg-[#F26B38]" />
+                Creative Disciplines
+              </h3>
+              <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-1 2xl:grid-cols-2">
+                {TECH.map(({ name }) => (
+                  <li key={name} className="about-skill border-t border-white/15 py-3 font-sans text-sm font-medium text-white/90 md:text-base">
+                    {name}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <div className="w-full">
-              <p className={`about-p text-[10px] tracking-[0.4em] uppercase mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="border-b border-white/30 pb-2 inline-block text-white/50">Creative Tools</span>
-              </p>
-              <div className={`flex gap-2 flex-wrap ${standalone ? "justify-start" : "justify-end"}`}>
-                {CREATIVE.map((s) => (
-                  <span key={s.name} className="group about-skill px-4 py-2 flex items-center gap-2 border border-white/12 rounded-full text-[10px] text-white/35 tracking-widest uppercase transition-colors duration-300 hover:bg-white hover:text-[#ff6b1a] hover:border-white cursor-default">
-                    <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
-                    {s.name}
-                  </span>
+              <h3 className="about-p mb-3 flex items-center gap-3 font-sans text-sm font-medium uppercase tracking-[0.18em] text-white/70">
+                <span aria-hidden="true" className="h-px w-5 shrink-0 bg-[#F26B38]" />
+                Technical Expertise
+              </h3>
+              <ul className="grid grid-cols-2 gap-x-4 lg:grid-cols-1 2xl:grid-cols-2">
+                {CREATIVE.map(({ name }) => (
+                  <li key={name} className="about-skill border-t border-white/15 py-3 font-sans text-sm font-medium text-white/90 md:text-base">
+                    {name}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
             <div className="w-full">
-              <p className={`about-p text-[10px] tracking-[0.4em] uppercase mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="border-b border-white/30 pb-2 inline-block text-white/50">Experience</span>
-              </p>
-              <div className={`flex flex-col gap-4 mt-2 ${standalone ? "items-start" : "items-end"}`}>
+              <h3 className="about-p mb-3 flex items-center gap-3 font-sans text-sm font-medium uppercase tracking-[0.18em] text-white/70">
+                <span aria-hidden="true" className="h-px w-5 shrink-0 bg-[#F26B38]" />
+                Experience
+              </h3>
+              <ul>
                 {EXPERIENCE.map((exp, i) => (
-                  <div key={i} className="about-skill">
-                    <p className="text-white/80 text-sm font-medium">{exp.role}</p>
-                    <p className="text-white/40 text-[10px] tracking-widest uppercase mt-1">{exp.period}</p>
-                  </div>
+                  <li key={i} className="about-skill border-t border-white/15 pt-4">
+                    <p className="font-sans text-base font-medium leading-relaxed text-white/95 md:text-lg" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>{exp.role}</p>
+                    <p className="mt-2 font-sans text-sm uppercase tracking-[0.16em] text-[#F26B38]">{exp.period}</p>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>
