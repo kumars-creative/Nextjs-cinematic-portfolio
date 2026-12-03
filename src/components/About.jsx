@@ -100,12 +100,12 @@ export default function About({ standalone = false }) {
         <div className={`w-full lg:w-[40%] max-w-md mt-10 lg:mt-0 flex flex-col ${standalone ? "mr-auto lg:items-start lg:text-left" : "ml-auto items-end text-right"}`}>
           <div className="about-p w-12 h-px bg-white/15 mb-8 lg:mb-10" />
 
-          <div className="flex w-full flex-col gap-12">
+          <div className="flex w-full flex-col gap-8 lg:gap-12">
             <div className="w-full">
-              <p className={`about-p mb-6 text-[11px] uppercase tracking-[0.28em] text-white/75 ${standalone ? "text-left" : "text-right"}`}>
+              <p className={`about-p mb-5 text-[11px] uppercase tracking-[0.28em] text-white/75 lg:mb-6 ${standalone ? "text-left" : "text-right"}`}>
                 <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Creative Disciplines</span>
               </p>
-              <div className={`flex gap-2 flex-wrap ${standalone ? "justify-start" : "justify-end"}`}>
+              <div className={`flex flex-wrap gap-x-2 gap-y-3 lg:gap-2 ${standalone ? "justify-start" : "justify-end"}`}>
                 {TECH.map((s) => (
                   <span key={s.name} className="group about-skill flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition-colors duration-300 hover:border-[#F26B38] hover:bg-[#F26B38] hover:text-black cursor-default">
                     <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
@@ -116,10 +116,10 @@ export default function About({ standalone = false }) {
             </div>
 
             <div className="w-full">
-              <p className={`about-p mb-6 text-[11px] uppercase tracking-[0.28em] text-white/75 ${standalone ? "text-left" : "text-right"}`}>
+              <p className={`about-p mb-5 text-[11px] uppercase tracking-[0.28em] text-white/75 lg:mb-6 ${standalone ? "text-left" : "text-right"}`}>
                 <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Selected Capabilities</span>
               </p>
-              <div className={`flex gap-2 flex-wrap ${standalone ? "justify-start" : "justify-end"}`}>
+              <div className={`flex flex-wrap gap-x-2 gap-y-3 lg:gap-2 ${standalone ? "justify-start" : "justify-end"}`}>
                 {CREATIVE.map((s) => (
                   <span key={s.name} className="group about-skill flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition-colors duration-300 hover:border-[#F26B38] hover:bg-[#F26B38] hover:text-black cursor-default">
                     <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
@@ -130,7 +130,7 @@ export default function About({ standalone = false }) {
             </div>
 
             <div className="w-full">
-              <p className={`about-p mb-6 text-[11px] uppercase tracking-[0.28em] text-white/75 ${standalone ? "text-left" : "text-right"}`}>
+              <p className={`about-p mb-5 text-[11px] uppercase tracking-[0.28em] text-white/75 lg:mb-6 ${standalone ? "text-left" : "text-right"}`}>
                 <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Experience</span>
               </p>
               <div className={`flex flex-col gap-4 mt-2 ${standalone ? "items-start" : "items-end"}`}>
