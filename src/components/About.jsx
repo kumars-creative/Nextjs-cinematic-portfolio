@@ -74,8 +74,8 @@ export default function About({ standalone = false }) {
           </p>
 
           <h2
-            className="about-h font-black tracking-tighter leading-[0.88] mb-8"
-            style={{ fontSize: "clamp(2.5rem, 7vw, 6.5rem)" }}
+            className="about-h mb-8 font-black tracking-[-0.045em] leading-[0.92]"
+            style={{ fontSize: "clamp(2.5rem, 7vw, 6.5rem)", fontFamily: "var(--font-space-grotesk), sans-serif" }}
           >
             <span className="block text-white">{HEADING.line1}</span>
             <span className="block text-white">{HEADING.line2}</span>
@@ -90,45 +90,24 @@ export default function About({ standalone = false }) {
               animateBy="words"
               direction="bottom"
               stepDuration={0.22}
-              className={`about-p text-sm md:text-base text-white/50 max-w-lg ${i < BIO.length - 1 ? "mb-6" : "mb-4"} font-light leading-relaxed ${standalone ? "text-right" : ""}`}
+              className={`about-p max-w-xl text-base font-normal leading-[1.75] text-white/75 md:text-lg ${i < BIO.length - 1 ? "mb-6" : "mb-4"} ${standalone ? "text-right" : ""}`}
             />
           ))}
 
-          <div className={`about-p mt-6 flex flex-wrap items-center gap-3 ${standalone ? "justify-end" : "justify-start"}`}>
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[#F26B38]/30 px-6 py-3 text-xs font-bold uppercase tracking-widest text-[#F26B38] transition-colors duration-300 hover:bg-[#F26B38] hover:text-black"
-            >
-              Start a conversation
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </a>
-            <a
-              href="/Kumar_S_Creative_Producer-Resume.pdf"
-              download="Kumar_S_Resume.pdf"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs font-bold uppercase tracking-widest text-white/75 transition-colors duration-300 hover:border-[#F26B38] hover:text-[#F26B38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F26B38]"
-            >
-              Download Resume
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/>
-              </svg>
-            </a>
-          </div>
         </div>
 
         {/* Right Skills & Experience */}
         <div className={`w-full lg:w-[40%] max-w-md mt-10 lg:mt-0 flex flex-col ${standalone ? "mr-auto lg:items-start lg:text-left" : "ml-auto items-end text-right"}`}>
           <div className="about-p w-12 h-px bg-white/15 mb-8 lg:mb-10" />
 
-          <div className="flex flex-col gap-10 w-full">
+          <div className="flex w-full flex-col gap-12">
             <div className="w-full">
-              <p className={`about-p text-[10px] tracking-[0.4em] uppercase mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="border-b border-white/30 pb-2 inline-block text-white/50">Creative Disciplines</span>
+              <p className={`about-p mb-6 text-[11px] uppercase tracking-[0.28em] text-white/75 ${standalone ? "text-left" : "text-right"}`}>
+                <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Creative Disciplines</span>
               </p>
               <div className={`flex gap-2 flex-wrap ${standalone ? "justify-start" : "justify-end"}`}>
                 {TECH.map((s) => (
-                  <span key={s.name} className="group about-skill px-4 py-2 flex items-center gap-2 border border-white/12 rounded-full text-[10px] text-white/35 tracking-widest uppercase transition-colors duration-300 hover:bg-white hover:text-[#F26B38] hover:border-white cursor-default">
+                  <span key={s.name} className="group about-skill flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition-colors duration-300 hover:border-[#F26B38] hover:bg-[#F26B38] hover:text-black cursor-default">
                     <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
                     {s.name}
                   </span>
@@ -137,12 +116,12 @@ export default function About({ standalone = false }) {
             </div>
 
             <div className="w-full">
-              <p className={`about-p text-[10px] tracking-[0.4em] uppercase mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="border-b border-white/30 pb-2 inline-block text-white/50">Selected Capabilities</span>
+              <p className={`about-p mb-6 text-[11px] uppercase tracking-[0.28em] text-white/75 ${standalone ? "text-left" : "text-right"}`}>
+                <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Selected Capabilities</span>
               </p>
               <div className={`flex gap-2 flex-wrap ${standalone ? "justify-start" : "justify-end"}`}>
                 {CREATIVE.map((s) => (
-                  <span key={s.name} className="group about-skill px-4 py-2 flex items-center gap-2 border border-white/12 rounded-full text-[10px] text-white/35 tracking-widest uppercase transition-colors duration-300 hover:bg-white hover:text-[#F26B38] hover:border-white cursor-default">
+                  <span key={s.name} className="group about-skill flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-[11px] uppercase tracking-[0.12em] text-white/75 transition-colors duration-300 hover:border-[#F26B38] hover:bg-[#F26B38] hover:text-black cursor-default">
                     <s.icon className="w-3 h-3 transition-all duration-300 fill-transparent stroke-current stroke-[1.5px] group-hover:fill-current group-hover:stroke-transparent" />
                     {s.name}
                   </span>
@@ -151,14 +130,14 @@ export default function About({ standalone = false }) {
             </div>
 
             <div className="w-full">
-              <p className={`about-p text-[10px] tracking-[0.4em] uppercase mb-6 ${standalone ? "text-left" : "text-right"}`}>
-                <span className="border-b border-white/30 pb-2 inline-block text-white/50">Experience</span>
+              <p className={`about-p mb-6 text-[11px] uppercase tracking-[0.28em] text-white/75 ${standalone ? "text-left" : "text-right"}`}>
+                <span className="inline-block border-b border-[#F26B38]/45 pb-2 text-white/85" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>Experience</span>
               </p>
               <div className={`flex flex-col gap-4 mt-2 ${standalone ? "items-start" : "items-end"}`}>
                 {EXPERIENCE.map((exp, i) => (
                   <div key={i} className="about-skill">
-                    <p className="text-white/80 text-sm font-medium">{exp.role}</p>
-                    <p className="text-white/40 text-[10px] tracking-widest uppercase mt-1">{exp.period}</p>
+                    <p className="text-base font-medium text-white/95 md:text-lg" style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}>{exp.role}</p>
+                    <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#F26B38]">{exp.period}</p>
                   </div>
                 ))}
               </div>
