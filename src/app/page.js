@@ -6,10 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-import dynamic from "next/dynamic";
 import Cursor from "../components/Cursor";
 import Navbar from "../components/Navbar";
-const VideoScrub = dynamic(() => import("../components/VideoScrub"), { ssr: false });
 import Hero from "../components/Hero";
 import About from "../components/About";
 import Work from "../components/Work";
@@ -56,9 +54,6 @@ export default function Home() {
 
       {/* difference cursor */}
       <Cursor />
-
-      {/* sticky scrubbed video — lives behind everything */}
-      <VideoScrub />
 
       {/* scroll progress indicator */}
 

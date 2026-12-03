@@ -3,6 +3,7 @@ import "./globals.css";
 import TrackVisit from "@/components/TrackVisit";
 import { Analytics } from "@vercel/analytics/next";
 import NewsletterPopup from "@/components/NewsletterPopup";
+import PersistentBackground from "@/components/PersistentBackground";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const playfair = Playfair_Display({
@@ -88,6 +89,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${playfair.variable} ${spaceGrotesk.variable}`}>
       <body>
+        <PersistentBackground />
         <TrackVisit />
         <div className="bottom-blur" aria-hidden="true" />
         {children}
