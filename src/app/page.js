@@ -6,13 +6,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+import dynamic from "next/dynamic";
 import Cursor from "../components/Cursor";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
-import About from "../components/About";
-import Work from "../components/Work";
-import Contact from "../components/Contact";
-import Footer from "../components/Footer";
+
+const About = dynamic(() => import("../components/About"));
+const Work = dynamic(() => import("../components/Work"));
+const Contact = dynamic(() => import("../components/Contact"));
+const Footer = dynamic(() => import("../components/Footer"));
 
 export default function Home() {
   const blurWrapRef = useRef(null);
